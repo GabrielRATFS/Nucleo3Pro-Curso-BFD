@@ -1,6 +1,6 @@
-import { useState } from 'react';
-import { Link, NavLink, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { useAuth } from './auth.jsx';
+import Navbar from './components/Navbar.jsx';
 import Home from './pages/Home.jsx';
 import Login from './pages/Login.jsx';
 import Simulado from './pages/Simulado.jsx';
@@ -8,33 +8,6 @@ import Simulados from './pages/Simulados.jsx';
 import Resultado from './pages/Resultado.jsx';
 import TesteUtilizado from './pages/TesteUtilizado.jsx';
 import Admin from './pages/Admin.jsx';
-
-function Header() {
-  const { user, logout } = useAuth();
-  const [aberto, setAberto] = useState(false);
-  const fechar = () => setAberto(false);
-
-  return (
-    <header className="header">
-      <Link to="/" className="logo" onClick={fechar}>PREPARA<b>PRO</b></Link>
-      <button className="menu-btn" aria-label="Menu" aria-expanded={aberto} onClick={() => setAberto(!aberto)}>
-        &#9776;
-      </button>
-      <nav className={'nav' + (aberto ? ' aberta' : '')}>
-        <NavLink to="/simulados" onClick={fechar}>Simulados</NavLink>
-        {user?.role === 'admin' && <NavLink to="/admin" onClick={fechar}>Admin</NavLink>}
-        {user ? (
-          <>
-            <span>Olá, {user.nome}</span>
-            <button className="btn btn-sec" onClick={() => { logout(); fechar(); }}>Sair</button>
-          </>
-        ) : (
-          <Link className="btn" to="/entrar" onClick={fechar}>Entrar</Link>
-        )}
-      </nav>
-    </header>
-  );
-}
 
 // Só deixa passar quem está logado; os demais vão para /entrar.
 function RequireAuth({ children }) {
@@ -54,7 +27,7 @@ function RequireAdmin({ children }) {
 export default function App() {
   return (
     <>
-      <Header />
+      <Navbar />
       <main>
         <Routes>
           <Route path="/" element={<Home />} />
