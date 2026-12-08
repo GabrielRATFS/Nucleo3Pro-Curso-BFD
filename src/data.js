@@ -6,6 +6,7 @@ export const LOGIN_LIBERADO_PARA = ['admin'];
 
 export const USUARIOS = [
   { email: 'admin@preparapro.com', senha: 'admin123', nome: 'Admin', role: 'admin', interesses: ['Anatomia', 'Farmacologia'] },
+  { email: 'teste@preparapro.com', senha: 'teste123', nome: 'Admin Teste', role: 'admin', interesses: ['Anatomia', 'Legislação SUS', 'Farmacologia'] },
   { email: 'aluno@exemplo.com', senha: 'aluno123', nome: 'Aluno', role: 'aluno', interesses: ['Legislação SUS'] },
 ];
 
