@@ -41,7 +41,9 @@ export default function App() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
-      <footer className="footer">PreparaPro · Cursos e Concursos · Protótipo</footer>
+      <footer className="border-t border-slate-200/70 bg-white px-5 py-6 text-center text-xs text-slate-500 md:px-14">
+        PreparaPro · Cursos e Concursos · Área da Saúde
+      </footer>
     </>
   );
 }

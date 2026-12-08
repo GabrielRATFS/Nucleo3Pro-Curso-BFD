@@ -34,20 +34,20 @@ export default function Navbar() {
     cn(
       'rounded-full px-4 py-2 text-[15px] font-medium transition-colors no-underline!',
       active
-        ? 'bg-[var(--fundo)] text-[var(--azul)]! font-semibold'
-        : 'text-[var(--escuro)]! hover:bg-[var(--fundo)] hover:text-[var(--azul)]!'
+        ? 'bg-[#F1F7F9] text-[#0C6E85]! font-semibold'
+        : 'text-slate-700! hover:bg-[#F7FBFD] hover:text-[#0C6E85]!'
     );
 
   const mobileLinkClass = (active) =>
     cn(
       'flex items-center rounded-xl px-4 py-3 text-[15px] font-medium transition-colors no-underline!',
       active
-        ? 'bg-[var(--fundo)] text-[var(--azul)]! font-semibold'
-        : 'text-[var(--escuro)]! hover:bg-[var(--fundo)] hover:text-[var(--azul)]!'
+        ? 'bg-[#F1F7F9] text-[#0C6E85]! font-semibold'
+        : 'text-slate-700! hover:bg-[#F7FBFD] hover:text-[#0C6E85]!'
     );
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-[var(--claro)]/30 bg-white">
+    <header className="sticky top-0 z-40 w-full border-b border-slate-200/70 bg-white/95 backdrop-blur-xs">
       <div className="mx-auto flex h-18 items-center justify-between px-5 md:px-14">
         <Link
           to="/"
@@ -101,7 +101,7 @@ export default function Navbar() {
                   logout();
                   fechar();
                 }}
-                className="h-10 cursor-pointer rounded-full border-2 border-[var(--escuro)] bg-white px-5 text-[15px] font-semibold text-[var(--escuro)] hover:bg-[var(--fundo)] hover:text-[var(--escuro)]"
+                className="h-10 cursor-pointer rounded-full border border-slate-200 bg-white px-5 text-[15px] font-medium text-slate-700 hover:border-[#6EC1D6] hover:bg-[#F1F7F9] hover:text-[#0C6E85]"
               >
                 <LogOut className="size-4" />
                 Sair
@@ -110,7 +110,8 @@ export default function Navbar() {
           ) : (
             <Button
               render={<Link to="/entrar" />}
-              className="h-10 rounded-full bg-[var(--amarelo)] px-6 text-[15px] font-semibold text-black! no-underline! hover:bg-[#e6ad00]"
+              nativeButton={false}
+              className="h-10 rounded-full bg-[#0C6E85] px-6 text-[15px] font-semibold text-white! no-underline! shadow-2xs hover:bg-[#09586b]"
             >
               Entrar
             </Button>
@@ -127,7 +128,7 @@ export default function Navbar() {
                   variant="outline"
                   size="icon"
                   aria-label="Abrir menu"
-                  className="size-11 cursor-pointer rounded-xl border-2 border-[var(--escuro)] bg-white text-[var(--escuro)] hover:bg-[var(--fundo)] hover:text-[var(--escuro)]"
+                  className="size-11 cursor-pointer rounded-xl border border-slate-200 bg-white text-slate-700 hover:border-[#6EC1D6] hover:bg-[#F1F7F9] hover:text-[#0C6E85]"
                 />
               }
             >
@@ -136,9 +137,9 @@ export default function Navbar() {
 
             <SheetContent
               side="right"
-              className="flex w-72 flex-col border-l border-[var(--claro)]/40 bg-white p-0 sm:w-80"
+              className="flex w-72 flex-col border-l border-slate-200/80 bg-white p-0 sm:w-80"
             >
-              <SheetHeader className="border-b border-[var(--fundo)] px-5 py-4 text-left">
+              <SheetHeader className="border-b border-slate-100 px-5 py-4 text-left">
                 <SheetTitle className="sr-only">Menu de navegação</SheetTitle>
                 <Link to="/" onClick={fechar} className="inline-flex items-center">
                   <img
@@ -168,11 +169,11 @@ export default function Navbar() {
                   </NavLink>
                 )}
 
-                <div className="mt-4 border-t border-[var(--fundo)] pt-4">
+                <div className="mt-4 border-t border-slate-100 pt-4">
                   {user ? (
                     <div className="flex flex-col gap-3">
-                      <span className="px-2 text-sm text-[var(--suave)]">
-                        Olá, <strong className="font-semibold text-[var(--escuro)]">{user.nome}</strong>
+                      <span className="px-2 text-sm text-slate-600">
+                        Olá, <strong className="font-semibold text-slate-900">{user.nome}</strong>
                       </span>
                       <Button
                         type="button"
@@ -181,7 +182,7 @@ export default function Navbar() {
                           logout();
                           fechar();
                         }}
-                        className="h-11 w-full cursor-pointer rounded-full border-2 border-[var(--escuro)] bg-white text-[15px] font-semibold text-[var(--escuro)] hover:bg-[var(--fundo)] hover:text-[var(--escuro)]"
+                        className="h-11 w-full cursor-pointer rounded-full border border-slate-200 bg-white text-[15px] font-medium text-slate-700 hover:border-[#6EC1D6] hover:bg-[#F1F7F9] hover:text-[#0C6E85]"
                       >
                         <LogOut className="size-4" />
                         Sair
@@ -190,7 +191,8 @@ export default function Navbar() {
                   ) : (
                     <Button
                       render={<Link to="/entrar" onClick={fechar} />}
-                      className="h-11 w-full rounded-full bg-[var(--amarelo)] text-[15px] font-semibold text-black! no-underline! hover:bg-[#e6ad00]"
+                      nativeButton={false}
+                      className="h-11 w-full rounded-full bg-[#0C6E85] text-[15px] font-semibold text-white! no-underline! hover:bg-[#09586b]"
                     >
                       Entrar
                     </Button>

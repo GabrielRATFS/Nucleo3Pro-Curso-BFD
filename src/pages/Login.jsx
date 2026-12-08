@@ -119,7 +119,7 @@ export default function Login() {
 
           <Button
             type="submit"
-            className="h-11 w-full cursor-pointer rounded-lg bg-[var(--azul)] text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[var(--escuro)]"
+            className="h-11 w-full cursor-pointer rounded-full bg-[#0C6E85] text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#09586b]"
           >
             Entrar
           </Button>
