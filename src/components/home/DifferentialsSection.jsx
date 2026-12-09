@@ -37,7 +37,7 @@ export default function DifferentialsSection() {
       <div className="mx-auto max-w-7xl px-5 md:px-10 lg:px-14">
         {/* Diferenciais em Cards */}
         <div className="max-w-2xl">
-          <p className="m-0 text-xs font-semibold tracking-wider text-[#1095B0] uppercase">
+          <p className="mb-2 text-xs font-semibold tracking-wider text-[#1095B0] uppercase">
             Diferenciais PreparaPro
           </p>
           <h2

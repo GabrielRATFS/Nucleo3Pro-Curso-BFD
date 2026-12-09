@@ -58,57 +58,70 @@ export default function HealthAreasSection() {
       className="border-y border-slate-100 bg-[#F7FBFD] py-16 md:py-20"
     >
       <div className="mx-auto max-w-7xl px-5 md:px-10 lg:px-14">
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <div className="max-w-2xl">
-            <p className="m-0 text-xs font-semibold tracking-wider text-[#1095B0] uppercase">
-              Matriz de conhecimentos em saúde
-            </p>
-            <h2
-              id="areas-heading"
-              className="mt-2 mb-3! text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl"
-            >
-              Áreas avaliadas nos simulados
-            </h2>
-            <p className="m-0 text-base leading-relaxed text-slate-600">
-              Filtre por especialidade e clique em qualquer card para explorar
-              os tópicos mais cobrados em provas da área da saúde.
-            </p>
-          </div>
-
-          {/* Filtro por categoria */}
-          <div
-            role="tablist"
-            aria-label="Filtrar áreas da saúde"
-            className="flex flex-wrap gap-2"
+        <div className="max-w-2xl">
+          <p className="mb-4 text-xs font-semibold tracking-wider text-[#1095B0] uppercase">
+            Matriz de conhecimentos em saúde
+          </p>
+          <h2
+            id="areas-heading"
+            className="mt-2 mb-3! text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl"
           >
-            {AREA_CATEGORIES.map((cat) => {
-              const isActive = selectedCategory === cat.id;
-              return (
-                <button
-                  key={cat.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  onClick={() => setSelectedCategory(cat.id)}
+            Áreas avaliadas nos simulados
+          </h2>
+          <p className="m-0 text-base leading-relaxed text-slate-600">
+            Filtre por especialidade e clique em qualquer card para explorar
+            os tópicos mais cobrados em provas da área da saúde.
+          </p>
+        </div>
+
+        {/* Filtro por categoria em abas com indicador inferior */}
+        <div
+          role="tablist"
+          aria-label="Filtrar áreas da saúde"
+          className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-slate-200/90"
+        >
+          {AREA_CATEGORIES.map((cat) => {
+            const isActive = selectedCategory === cat.id;
+            const count =
+              cat.id === 'todas'
+                ? HEALTH_AREAS.length
+                : HEALTH_AREAS.filter((area) => area.categoria === cat.id).length;
+
+            return (
+              <button
+                key={cat.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setSelectedCategory(cat.id)}
+                className={cn(
+                  'relative -mb-px inline-flex shrink-0 cursor-pointer items-center gap-2 border-b-2 px-1 pb-3 text-sm font-semibold whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1095B0]',
+                  isActive
+                    ? 'border-[#0C6E85] text-[#0C6E85]'
+                    : 'border-transparent text-slate-500 hover:border-slate-300 hover:text-slate-800'
+                )}
+              >
+                <span>{cat.label}</span>
+                <span
                   className={cn(
-                    'min-h-11 cursor-pointer rounded-full px-4 py-2 text-xs font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1095B0] sm:text-sm',
+                    'inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[11px] font-bold transition-colors',
                     isActive
-                      ? 'bg-[#0C6E85] text-white shadow-2xs'
-                      : 'border border-slate-200/90 bg-white text-slate-700 hover:border-[#6EC1D6] hover:text-[#0C6E85]'
+                      ? 'bg-[#0C6E85] text-white'
+                      : 'bg-slate-200/80 text-slate-600'
                   )}
                 >
-                  {cat.label}
-                </button>
-              );
-            })}
-          </div>
+                  {count}
+                </span>
+              </button>
+            );
+          })}
         </div>
 
         {/* Grid de Cards das Áreas */}
         <div
           role="tabpanel"
           aria-live="polite"
-          className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+          className="mt-7 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
         >
           {filteredAreas.map((area) => {
             const Icon = AREA_ICONS[area.id] || Stethoscope;

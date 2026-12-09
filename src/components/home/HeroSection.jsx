@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import {
   Activity,
   ArrowRight,
-  HeartPulse,
   HelpCircle,
   RotateCcw,
 } from 'lucide-react';
@@ -51,21 +50,20 @@ export default function HeroSection() {
         <div className="absolute bottom-0 left-1/3 size-64 rounded-full bg-[#FFC107]/8 blur-3xl" />
       </div>
 
-      <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 py-14 md:px-10 md:py-20 lg:grid-cols-12 lg:gap-14 lg:px-14 lg:py-24">
+      <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 pt-7 pb-14 md:px-10 md:pt-10 md:pb-20 lg:grid-cols-12 lg:gap-14 lg:px-14 lg:pt-12 lg:pb-24">
         {/* Coluna de Proposta de Valor — Minimalista e Moderna */}
         <div className="lg:col-span-6">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#6EC1D6]/45 bg-white/90 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-[#0C6E85] shadow-2xs backdrop-blur-xs">
-            <HeartPulse className="size-3.5 text-[#1095B0]" aria-hidden="true" />
-            <span>Preparação Estratégica · Área da Saúde</span>
+          <div className="inline-flex items-center rounded-full border border-[#6EC1D6]/45 bg-white/90 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-[#0C6E85] shadow-2xs backdrop-blur-xs">
+            <span>Preparação Estratégica</span>
           </div>
 
           <h1
             id="hero-heading"
-            className="mt-6 mb-5! text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl lg:text-[52px] lg:leading-[1.08]!"
+            className="mt-2! mb-5! text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl lg:text-[50px] lg:leading-[1.1]!"
           >
-            Não é sobre estudar mais.{' '}
-            <span className="block bg-gradient-to-r from-[#0C6E85] to-[#1095B0] bg-clip-text text-transparent">
-              É sobre estudar certo.
+            Não é sobre estudar mais, é sobre{' '}
+            <span className="bg-gradient-to-r from-[#0C6E85] to-[#1095B0] bg-clip-text text-transparent">
+              estudar certo.
             </span>
           </h1>
 
@@ -94,42 +92,6 @@ export default function HeroSection() {
               Explorar áreas da saúde
             </Button>
           </div>
-
-          {/* Métricas minimalistas */}
-          <dl className="mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-slate-200/80 pt-7">
-            <div>
-              <dt className="text-xs font-medium text-slate-500">Acesso gratuito</dt>
-              <dd className="mt-1 m-0 text-sm font-semibold text-slate-900 sm:text-[15px]">
-                1 simulado completo
-              </dd>
-            </div>
-            <div>
-              <dt className="text-xs font-medium text-slate-500">Diagnóstico</dt>
-              <dd className="mt-1 m-0 text-sm font-semibold text-slate-900 sm:text-[15px]">
-                Nota por disciplina
-              </dd>
-            </div>
-            <div>
-              <dt className="text-xs font-medium text-slate-500">Direcionamento</dt>
-              <dd className="mt-1 m-0 text-sm font-semibold text-slate-900 sm:text-[15px]">
-                Plano de estudos
-              </dd>
-            </div>
-          </dl>
-
-          {/* Indicação discreta de fase piloto */}
-          <p
-            role="note"
-            className="mt-6 mb-0 inline-flex items-center gap-2 rounded-full bg-[#FEF9E7] px-3.5 py-1.5 text-xs font-medium text-slate-700 ring-1 ring-[#FFC107]/40"
-          >
-            <span
-              className="size-2 shrink-0 rounded-full bg-[#FFC107]"
-              aria-hidden="true"
-            />
-            <span>
-              Fase piloto: acesso completo liberado para administradores no momento.
-            </span>
-          </p>
         </div>
 
         {/* Coluna Interativa: Prévia de Questão Clínica (mantida) */}
