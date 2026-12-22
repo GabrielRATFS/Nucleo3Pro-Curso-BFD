@@ -2,6 +2,10 @@
 # Chatbot inicial da PreparaPRO
 # Protótipo de atendimento no terminal — ainda sem WhatsApp.
 
+import re
+import unicodedata
+
+
 def mostrar_menu():
     print("\nOlá! Sou o assistente virtual da PreparaPRO.")
     print("Como posso te ajudar?")
@@ -60,29 +64,60 @@ def iniciar_chatbot():
 
 
 
+# Palavras-chave sem acento (o texto do cliente também perde os acentos
+# antes da comparação). Cada item é o COMEÇO de uma palavra: "inscr"
+# reconhece "inscrição", "inscrever", "inscrevo"...
+RADICAIS_PRECO = ("preco", "valor", "cust", "investimento", "mensalidade")
+RADICAIS_AULA = ("aula", "online", "presencial", "modalidade", "ead")
+RADICAIS_COMPRA = ("compra", "compro", "inscr", "matricul")
+
+SAUDACOES = {"oi", "oie", "ola", "opa", "eai"}
+SAUDACOES_COMPOSTAS = ("bom dia", "boa tarde", "boa noite")
+
+
+def separar_palavras(mensagem):
+    """Deixa o texto minúsculo, sem acentos, e devolve a lista de palavras."""
+    texto = unicodedata.normalize("NFD", mensagem.lower())
+    texto = "".join(letra for letra in texto if unicodedata.category(letra) != "Mn")
+    return re.findall(r"\w+", texto)
+
+
+def tem_radical(palavras, radicais):
+    return any(palavra.startswith(radicais) for palavra in palavras)
+
+
+def eh_saudacao(palavras):
+    frase = " ".join(palavras)
+    return any(palavra in SAUDACOES for palavra in palavras) or any(
+        saudacao in frase for saudacao in SAUDACOES_COMPOSTAS
+    )
+
+
 def responder_mensagem(mensagem):
-    texto = mensagem.lower().strip()
+    palavras = separar_palavras(mensagem)
 
-    if any(palavra in texto for palavra in ["oi", "olá", "ola"]):
-        return "Oi! Tudo bem? Como posso te ajudar?"
-
-    elif any(palavra in texto for palavra in ["preço", "preco", "valor", "custa"]):
-        return (
+    # As intenções são verificadas antes da saudação: em "Oi, qual o preço?"
+    # o importante é o preço.
+    if tem_radical(palavras, RADICAIS_PRECO):
+        resposta = (
             "Posso te ajudar com os preços! "
             "Qual curso tu gostaria de consultar?"
         )
 
-    elif any(palavra in texto for palavra in ["aula", "online", "presencial"]):
-        return (
+    elif tem_radical(palavras, RADICAIS_AULA):
+        resposta = (
             "Tu quer saber sobre as aulas ou a modalidade "
             "de algum curso específico?"
         )
 
-    elif any(palavra in texto for palavra in ["comprar", "inscrição", "inscricao"]):
-        return (
+    elif tem_radical(palavras, RADICAIS_COMPRA):
+        resposta = (
             "Vou encaminhar teu interesse para o "
             "atendimento administrativo."
         )
+
+    elif eh_saudacao(palavras):
+        return "Oi! Tudo bem? Como posso te ajudar?"
 
     else:
         return (
@@ -90,6 +125,11 @@ def responder_mensagem(mensagem):
             "Posso te ajudar com cursos, preços, aulas "
             "ou encaminhar teu atendimento."
         )
+
+    # Se o cliente também cumprimentou, cumprimenta de volta.
+    if eh_saudacao(palavras):
+        resposta = "Oi! " + resposta
+    return resposta
 
 
 def iniciar_conversa():
