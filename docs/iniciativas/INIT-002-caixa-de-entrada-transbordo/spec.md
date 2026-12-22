@@ -4,10 +4,10 @@
 | :--- | :--- |
 | **ID da Iniciativa** | INIT-002 |
 | **Branch Git** | `feature/INIT-002-caixa-de-entrada` |
-| **Status** | 🚀 Aprovada (Core MVP) |
+| **Status** | 🔍 Em Revisão |
 | **Responsável / Autor** | Equipe de Produto & Engenharia Núcleo3Pro |
 | **Data de Criação** | 2026-11-10 |
-| **Última Atualização** | 2026-11-10 |
+| **Última Atualização** | 2026-12-22 |
 | **Target Release / Marco** | MVP v1.0 |
 
 ---
@@ -78,9 +78,9 @@ stateDiagram-v2
 
 | Task ID | Título da Task | Responsável | Status | Link da Spec |
 | :--- | :--- | :--- | :--- | :--- |
-| `TASK-001` | Fila de Conversas em 3 Abas com Badges de Contagem | Dev / AI | 🚀 Pronta | [TASK-001.md](./tasks/TASK-001-fila-conversas-tabs.md) |
-| `TASK-002` | Interface de Mensageria com Suporte a Mídia e Tempo Real | Dev / AI | 🚀 Pronta | [TASK-002.md](./tasks/TASK-002-interface-chat-mensageria.md) |
-| `TASK-003` | Disjuntor de Transbordo (Assumir e Encerrar Atendimento) | Dev / AI | 🚀 Pronta | [TASK-003.md](./tasks/TASK-003-disjuntor-transbordo-bot-humano.md) |
+| `TASK-001` | Fila de Conversas em 3 Abas com Badges de Contagem | Dev / AI | ✅ Concluída | [TASK-001.md](./tasks/TASK-001-fila-conversas-tabs.md) |
+| `TASK-002` | Interface de Mensageria com Suporte a Mídia e Tempo Real | Dev / AI | ✅ Concluída | [TASK-002.md](./tasks/TASK-002-interface-chat-mensageria.md) |
+| `TASK-003` | Disjuntor de Transbordo (Assumir e Encerrar Atendimento) | Dev / AI | ✅ Concluída | [TASK-003.md](./tasks/TASK-003-disjuntor-transbordo-bot-humano.md) |
 
 ---
 

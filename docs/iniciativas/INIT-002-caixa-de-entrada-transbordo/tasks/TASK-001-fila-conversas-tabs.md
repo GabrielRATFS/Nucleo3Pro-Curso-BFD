@@ -3,7 +3,7 @@
 | Metadado | Detalhe |
 | :--- | :--- |
 | **Iniciativa Relacionada** | [INIT-002 - Caixa de Entrada](../spec.md) |
-| **Status** | 🚀 Pronta |
+| **Status** | ✅ Concluída |
 | **Prioridade** | Alta |
 | **Responsável** | Dev / AI |
 | **Data de Criação** | 2026-11-10 |
@@ -67,19 +67,19 @@ interface ConversationListProps {
 
 ## 5. ✅ Critérios de Aceite
 
-- [ ] **Critério 1:** Alternar entre as 3 abas filtra corretamente a lista de conversas conforme o status.
-- [ ] **Critério 2:** O contador de conversas da aba "Aguardando Humano" reflete exatamente a quantidade de itens pendentes.
-- [ ] **Critério 3:** Clicar em um card seleciona a conversa e atualiza o estado global/pai.
-- [ ] **Critério 4:** Horários exibem formatação amigável (ex: "14:32" ou "Ontem").
+- [x] **Critério 1:** Alternar entre as 3 abas filtra corretamente a lista de conversas conforme o status.
+- [x] **Critério 2:** O contador de conversas da aba "Aguardando Humano" reflete exatamente a quantidade de itens pendentes.
+- [x] **Critério 3:** Clicar em um card seleciona a conversa e atualiza o estado global/pai.
+- [x] **Critério 4:** Horários exibem formatação amigável (ex: "14:32" ou "Ontem").
 
 ---
 
 ## 6. 🛠️ Checklist de Implementação Passo a Passo
 
-- [ ] **Passo 1:** Criar componente `ConversationCard.jsx` com avatar, dados e truncamento.
-- [ ] **Passo 2:** Criar `ConversationList.jsx` com as abas usando `Tabs` de Shadcn/UI.
-- [ ] **Passo 3:** Implementar badge dinâmico de contagem em cada trigger da aba.
-- [ ] **Passo 4:** Tratar o estado vazio para cada uma das abas.
+- [x] **Passo 1:** Criar componente `ConversationCard.jsx` com avatar, dados e truncamento.
+- [x] **Passo 2:** Criar `ConversationList.jsx` com as abas usando `Tabs` de Shadcn/UI.
+- [x] **Passo 3:** Implementar badge dinâmico de contagem em cada trigger da aba.
+- [x] **Passo 4:** Tratar o estado vazio para cada uma das abas.
 
 ---
 

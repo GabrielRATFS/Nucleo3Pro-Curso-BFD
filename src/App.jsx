@@ -1,12 +1,20 @@
 import React, { useState } from "react"
-import { ShieldCheck, LogOut, CheckCircle2, Bot, MessageSquare, Sparkles, KeyRound, AlertTriangle } from "lucide-react"
+import { LogOut, CheckCircle2, Bot, MessageSquare, Sparkles, KeyRound, AlertTriangle, Inbox, Settings2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { WhatsAppCloudCard } from "@/components/connection/WhatsAppCloudCard"
 import { ConnectionModal } from "@/components/connection/ConnectionModal"
 import { ConnectionBadge } from "@/components/connection/ConnectionBadge"
 import { DisconnectDialog } from "@/components/connection/DisconnectDialog"
+import { InboxPage } from "@/components/chat/InboxPage"
+import { cn } from "@/lib/utils"
+
+const VIEWS = [
+  { value: "inbox", label: "Caixa de Entrada", icon: Inbox },
+  { value: "connection", label: "Conexão WhatsApp", icon: Settings2 },
+]
 
 export default function App() {
+  const [view, setView] = useState("inbox") // 'inbox' | 'connection'
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [isDisconnectDialogOpen, setIsDisconnectDialogOpen] = useState(false)
   const [isDisconnecting, setIsDisconnecting] = useState(false)
@@ -74,13 +82,32 @@ export default function App() {
             <div className="size-9 rounded-xl bg-primary text-primary-foreground flex items-center justify-center font-bold text-lg shadow-sm">
               N3
             </div>
-            <div>
+            <div className="hidden sm:block">
               <span className="font-bold text-base tracking-tight text-foreground">Núcleo3Pro</span>
               <span className="hidden sm:inline-block ml-2 text-xs px-2 py-0.5 rounded-full bg-primary/10 text-primary font-medium">
                 Curso BFD
               </span>
             </div>
           </div>
+
+          {/* Navegação entre as telas do painel */}
+          <nav className="flex items-center gap-1 rounded-lg bg-muted p-1" aria-label="Telas do painel">
+            {VIEWS.map(({ value, label, icon: Icon }) => (
+              <button
+                key={value}
+                type="button"
+                onClick={() => setView(value)}
+                aria-current={view === value ? "page" : undefined}
+                className={cn(
+                  "inline-flex items-center gap-1.5 whitespace-nowrap rounded-md px-2.5 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground",
+                  view === value && "bg-background text-foreground shadow-sm"
+                )}
+              >
+                <Icon className="size-3.5" />
+                <span className="hidden sm:inline">{label}</span>
+              </button>
+            ))}
+          </nav>
 
           {/* Área de Ações e Status da Conexão */}
           <div className="flex items-center gap-2 sm:gap-3">
@@ -118,6 +145,11 @@ export default function App() {
       </header>
 
       {/* Conteúdo Principal do Painel */}
+      {view === "inbox" ? (
+        <main className="min-h-0 max-w-7xl w-full mx-auto p-2 sm:p-4 h-[calc(100dvh-4rem-1px)]">
+          <InboxPage />
+        </main>
+      ) : (
       <main className="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 flex flex-col items-center justify-center">
         <div className="w-full max-w-3xl space-y-6">
           {/* Card de Configuração e Diagnóstico da Cloud API Oficial */}
@@ -198,6 +230,7 @@ export default function App() {
           </div>
         </div>
       </main>
+      )}
 
       {/* Modal de Conexão WhatsApp Business Cloud API */}
       <ConnectionModal
