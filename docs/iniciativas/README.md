@@ -14,6 +14,7 @@ O MVP está desenhado para validar a operação no menor tempo possível, priori
 | `INIT-002` | **Caixa de Entrada & Transbordo Humano** | Core / Atendimento | 🔍 Em Revisão | MVP v1.0 | [Ver Spec](./INIT-002-caixa-de-entrada-transbordo/spec.md) |
 | `INIT-003` | **Contexto Mínimo do Contato (Mini-CRM)** | Contexto / Operação | 🚀 Pronta | MVP v1.0 | [Ver Spec](./INIT-003-mini-crm-contexto-contato/spec.md) |
 | `INIT-004` | **Respostas Rápidas (Canned Responses)** | Produtividade | 🚀 Pronta | MVP v1.0 | [Ver Spec](./INIT-004-respostas-rapidas/spec.md) |
+| `INIT-005` | **Integração do Painel com o Backend do Chatbot** | Core / Integração | 📝 Rascunho | MVP v1.0 | [Ver Spec](./INIT-005-integracao-painel-chatbot/spec.md) |
 | `INIT-000` | *Exemplo: Gestão e Qualificação de Leads* | Referência Didática | ✅ Concluída | MVP v1.0 | [Ver Spec](./INIT-000-exemplo-painel-leads/spec.md) |
 
 ---
