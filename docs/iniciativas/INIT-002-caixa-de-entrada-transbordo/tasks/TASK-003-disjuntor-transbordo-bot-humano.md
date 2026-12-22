@@ -3,7 +3,7 @@
 | Metadado | Detalhe |
 | :--- | :--- |
 | **Iniciativa Relacionada** | [INIT-002 - Caixa de Entrada](../spec.md) |
-| **Status** | 🚀 Pronta |
+| **Status** | ✅ Concluída |
 | **Prioridade** | Crítica |
 | **Responsável** | Dev / AI |
 | **Data de Criação** | 2026-11-10 |
@@ -61,19 +61,19 @@ interface CircuitBreakerControlProps {
 
 ## 5. ✅ Critérios de Aceite
 
-- [ ] **Critério 1:** Quando o estado for `WAITING_HUMAN`, o botão "Assumir Atendimento" fica em evidência.
-- [ ] **Critério 2:** Ao clicar em "Assumir Atendimento", o status da conversa muda para `IN_ATTENDANCE` e a conversa migra de aba no menu lateral.
-- [ ] **Critério 3:** Ao clicar em "Encerrar", o webhook do bot é reativado e a conversa volta para a aba `Com o Bot`.
-- [ ] **Critério 4:** Estados de loading nos botões para evitar múltiplos cliques rápidos.
+- [x] **Critério 1:** Quando o estado for `WAITING_HUMAN`, o botão "Assumir Atendimento" fica em evidência.
+- [x] **Critério 2:** Ao clicar em "Assumir Atendimento", o status da conversa muda para `IN_ATTENDANCE` e a conversa migra de aba no menu lateral.
+- [x] **Critério 3:** Ao clicar em "Encerrar", o webhook do bot é reativado e a conversa volta para a aba `Com o Bot`.
+- [x] **Critério 4:** Estados de loading nos botões para evitar múltiplos cliques rápidos.
 
 ---
 
 ## 6. 🛠️ Checklist de Implementação Passo a Passo
 
-- [ ] **Passo 1:** Criar `CircuitBreakerControl.jsx` com visual adaptável ao estado atual.
-- [ ] **Passo 2:** Integrar a barra de status e botões de ação no topo de `ChatWindow.jsx`.
-- [ ] **Passo 3:** Adicionar feedback visual (toast ou banner) informando o estado da automação.
-- [ ] **Passo 4:** Conectar a lógica de alternância de estado à lista de conversas.
+- [x] **Passo 1:** Criar `CircuitBreakerControl.jsx` com visual adaptável ao estado atual.
+- [x] **Passo 2:** Integrar a barra de status e botões de ação no topo de `ChatWindow.jsx`.
+- [x] **Passo 3:** Adicionar feedback visual (toast ou banner) informando o estado da automação.
+- [x] **Passo 4:** Conectar a lógica de alternância de estado à lista de conversas.
 
 ---
 

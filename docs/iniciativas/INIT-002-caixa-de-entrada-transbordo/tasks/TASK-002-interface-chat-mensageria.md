@@ -3,7 +3,7 @@
 | Metadado | Detalhe |
 | :--- | :--- |
 | **Iniciativa Relacionada** | [INIT-002 - Caixa de Entrada](../spec.md) |
-| **Status** | 🚀 Pronta |
+| **Status** | ✅ Concluída |
 | **Prioridade** | Crítica |
 | **Responsável** | Dev / AI |
 | **Data de Criação** | 2026-11-10 |
@@ -74,19 +74,19 @@ interface ChatWindowProps {
 
 ## 5. ✅ Critérios de Aceite
 
-- [ ] **Critério 1:** Mensagens renderizam na ordem correta com seus respectivos remetentes claramente identificados.
-- [ ] **Critério 2:** Imagens e PDFs são exibidos de forma organizada sem quebrar a proporção do balão.
-- [ ] **Critério 3:** O campo de texto limpa imediatamente após o envio e a nova mensagem é renderizada na tela.
-- [ ] **Critério 4:** Estado vazio com ilustração amigável quando nenhuma conversa estiver selecionada.
+- [x] **Critério 1:** Mensagens renderizam na ordem correta com seus respectivos remetentes claramente identificados.
+- [x] **Critério 2:** Imagens e PDFs são exibidos de forma organizada sem quebrar a proporção do balão.
+- [x] **Critério 3:** O campo de texto limpa imediatamente após o envio e a nova mensagem é renderizada na tela.
+- [x] **Critério 4:** Estado vazio com ilustração amigável quando nenhuma conversa estiver selecionada.
 
 ---
 
 ## 6. 🛠️ Checklist de Implementação Passo a Passo
 
-- [ ] **Passo 1:** Criar componente `MessageBubble.jsx` com suporte a texto e mídias (`image`, `pdf`).
-- [ ] **Passo 2:** Criar `ChatInput.jsx` com suporte a `Enter` e `Shift+Enter`.
-- [ ] **Passo 3:** Montar `ChatWindow.jsx` integrando cabeçalho, lista com auto-scroll e input.
-- [ ] **Passo 4:** Tratar estado vazio "Selecione uma conversa para iniciar o atendimento".
+- [x] **Passo 1:** Criar componente `MessageBubble.jsx` com suporte a texto e mídias (`image`, `pdf`).
+- [x] **Passo 2:** Criar `ChatInput.jsx` com suporte a `Enter` e `Shift+Enter`.
+- [x] **Passo 3:** Montar `ChatWindow.jsx` integrando cabeçalho, lista com auto-scroll e input.
+- [x] **Passo 4:** Tratar estado vazio "Selecione uma conversa para iniciar o atendimento".
 
 ---
 
