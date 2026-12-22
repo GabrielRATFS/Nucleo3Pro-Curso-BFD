@@ -26,7 +26,7 @@ Este repositório adota um fluxo de **Desenvolvimento Orientado a Especificaçõ
 - **UI & Componentes:** Shadcn/UI, Lucide React, Phosphor Icons
 - **Qualidade de Código:** Oxlint
 - **Chatbot / API:** Python 3.12, FastAPI, Pytest ([ADR-002](docs/arquitetura/adrs/ADR-002-backend-chatbot-fastapi.md))
-- **Verificação automática:** GitHub Actions (lint, build e testes em todo Pull Request)
+- **Verificação automática:** GitHub Actions (lint, build e testes em todo Pull Request para o `main`)
 
 ---
 
@@ -68,7 +68,7 @@ python -m pytest
 
 ## ✅ Verificação Automática (CI)
 
-Todo Pull Request roda o workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml):
+Todo Pull Request para o `main` roda o workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml):
 
 | Job | O que verifica |
 | :--- | :--- |
