@@ -1,11 +1,11 @@
 import os
-from typing import Annotated
+from typing import Annotated, Literal
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, StringConstraints
 
-from chatbot import responder_mensagem
+from chatbot import RESPOSTAS, analisar_mensagem
 
 app = FastAPI()
 
@@ -34,8 +34,15 @@ def inicio():
     return {"mensagem": "Chatbot PreparaPRO está funcionando!"}
 
 
-@app.post("/mensagem")
-def processar_mensagem(dados: MensagemEntrada):
-    resposta = responder_mensagem(dados.mensagem)
+class MensagemSaida(BaseModel):
+    resposta: str
+    # Assunto identificado (ex.: "preco", "atendimento_humano").
+    intencao: Literal[tuple(RESPOSTAS)]
+    # True = a conversa deve ir para a fila "Aguardando Humano" (INIT-002)
+    # e o bot deve parar de responder até um atendente devolver a conversa.
+    transbordo: bool
 
-    return {"resposta": resposta}
+
+@app.post("/mensagem", response_model=MensagemSaida)
+def processar_mensagem(dados: MensagemEntrada):
+    return analisar_mensagem(dados.mensagem)

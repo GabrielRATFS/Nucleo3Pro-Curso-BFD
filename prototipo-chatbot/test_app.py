@@ -14,7 +14,18 @@ def test_inicio():
 def test_mensagem_valida():
     resposta = cliente.post("/mensagem", json={"mensagem": "Oi, qual o preço?"})
     assert resposta.status_code == 200
-    assert resposta.json()["resposta"].startswith("Oi! Posso te ajudar com os preços")
+    corpo = resposta.json()
+    assert corpo["resposta"].startswith("Oi! Posso te ajudar com os preços")
+    assert corpo["intencao"] == "preco"
+    assert corpo["transbordo"] is False
+
+
+def test_pedido_de_atendente_sinaliza_transbordo():
+    resposta = cliente.post("/mensagem", json={"mensagem": "Quero falar com uma pessoa"})
+    assert resposta.status_code == 200
+    corpo = resposta.json()
+    assert corpo["intencao"] == "atendimento_humano"
+    assert corpo["transbordo"] is True
 
 
 def test_mensagem_vazia_e_recusada():
