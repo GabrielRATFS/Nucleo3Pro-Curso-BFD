@@ -158,3 +158,104 @@ def test_assumir_ao_mesmo_tempo_so_um_atendente_consegue():
         codigos = list(grupo.map(assumir, range(8)))
     assert codigos.count(200) == 1
     assert codigos.count(409) == 7
+
+
+# ---------- TASK-002: entrada do lead, bot e transbordo ----------
+
+def simular(mensagem, telefone="+5551988887777", nome="Ana Teste"):
+    resposta = cliente.post("/simulador/mensagem",
+                            json={"telefone": telefone, "nome": nome, "mensagem": mensagem})
+    assert resposta.status_code == 200, resposta.text
+    return resposta.json()
+
+
+def test_telefone_novo_cria_conversa_e_bot_responde():
+    saida = simular("Oi, qual o preço?")
+    assert saida["status"] == "BOT"
+    assert saida["intencao"] == "preco"
+    assert saida["transbordo"] is False
+
+    conversa = cliente.get(f"/conversas/{saida['conversaId']}").json()
+    assert conversa["contactName"] == "Ana Teste"
+    assert conversa["unreadCount"] == 0
+    assert [(m["sender"], m["text"]) for m in conversa["messages"]] == [
+        ("lead", "Oi, qual o preço?"),
+        ("bot", saida["resposta"]),
+    ]
+    assert conversa["messages"][1]["senderName"] == "Bot IA"
+
+
+def test_sem_nome_usa_o_telefone():
+    resposta = cliente.post("/simulador/mensagem", json={"telefone": "+5551900001111", "mensagem": "oi"})
+    conversa = cliente.get(f"/conversas/{resposta.json()['conversaId']}").json()
+    assert conversa["contactName"] == "+5551900001111"
+
+
+def test_pedido_de_humano_vai_para_fila_de_espera():
+    simular("Oi")
+    saida = simular("Quero falar com uma pessoa")
+    assert saida["transbordo"] is True
+    assert saida["status"] == "WAITING_HUMAN"
+    resumo = cliente.get("/conversas").json()[0]
+    assert resumo["status"] == "WAITING_HUMAN"
+    assert resumo["unreadCount"] == 1
+
+
+def test_bot_fica_em_silencio_fora_da_fila_do_bot():
+    conversa_id = simular("quero falar com uma pessoa")["conversaId"]
+    em_espera = simular("alguém aí?")
+    assert em_espera["resposta"] is None
+    assert em_espera["status"] == "WAITING_HUMAN"
+
+    cliente.patch(f"/conversas/{conversa_id}/estado", json={"status": "IN_ATTENDANCE"})
+    em_atendimento = simular("qual o preço?")
+    assert em_atendimento["resposta"] is None
+
+    conversa = cliente.get(f"/conversas/{conversa_id}").json()
+    assert conversa["unreadCount"] == 3
+    assert [m["sender"] for m in conversa["messages"]] == ["lead", "bot", "lead", "lead"]
+
+
+def test_fluxo_completo_bot_humano_bot():
+    conversa_id = simular("quero falar com um atendente")["conversaId"]
+    assert cliente.patch(f"/conversas/{conversa_id}/estado", json={"status": "IN_ATTENDANCE"}).status_code == 200
+    assert cliente.post(f"/conversas/{conversa_id}/mensagens", json={"texto": "Oi, sou a Lena!"}).status_code == 201
+    assert cliente.patch(f"/conversas/{conversa_id}/estado", json={"status": "BOT"}).status_code == 200
+
+    depois = simular("qual o preço?")
+    assert depois["status"] == "BOT"
+    assert depois["intencao"] == "preco"
+    senders = [m["sender"] for m in cliente.get(f"/conversas/{conversa_id}").json()["messages"]]
+    assert senders == ["lead", "bot", "human_agent", "lead", "bot"]
+
+
+def test_simulador_valida_entrada():
+    assert cliente.post("/simulador/mensagem", json={"telefone": "+5551999990000", "mensagem": "  "}).status_code == 422
+    assert cliente.post("/simulador/mensagem", json={"telefone": "123", "mensagem": "oi"}).status_code == 422
+
+
+def test_simulador_pode_ser_desligado(monkeypatch):
+    import importlib
+
+    import app as modulo_app
+
+    monkeypatch.setenv("SIMULADOR_ATIVO", "0")
+    try:
+        desligado = TestClient(importlib.reload(modulo_app).app)
+        assert desligado.post("/simulador/mensagem",
+                              json={"telefone": "+5551999990000", "mensagem": "oi"}).status_code in (404, 405)
+    finally:
+        monkeypatch.delenv("SIMULADOR_ATIVO")
+        importlib.reload(modulo_app)
+
+
+def test_seed_cria_exemplos_nas_tres_filas():
+    import seed
+
+    assert seed.recriar_exemplos() == 5
+    assert seed.recriar_exemplos() == 5  # rodar de novo não duplica
+    status = sorted(c["status"] for c in cliente.get("/conversas").json())
+    assert status == ["BOT", "BOT", "IN_ATTENDANCE", "WAITING_HUMAN", "WAITING_HUMAN"]
+    mariana = next(c for c in cliente.get("/conversas").json() if c["contactName"] == "Mariana Souza")
+    detalhe = cliente.get(f"/conversas/{mariana['id']}").json()
+    assert detalhe["messages"][3]["mediaType"] == "image"

@@ -130,3 +130,36 @@ def mudar_estado(conversa_id: str, dados: NovoEstado):
 @app.post("/conversas/{conversa_id}/mensagens", response_model=Mensagem, status_code=201)
 def enviar_mensagem(conversa_id: str, dados: MensagemAtendente):
     return _executar(conversas.enviar_mensagem_atendente, conversa_id, dados.texto)
+
+
+# ---------- Simulador do WhatsApp (INIT-005, TASK-002) ----------
+# Faz o papel do webhook do WhatsApp enquanto ele não existe.
+# Desligue em produção com SIMULADOR_ATIVO=0.
+
+
+class SimuladorEntrada(BaseModel):
+    telefone: Annotated[str, StringConstraints(strip_whitespace=True, min_length=8, max_length=20)]
+    nome: Annotated[str, StringConstraints(strip_whitespace=True, max_length=80)] | None = None
+    mensagem: Annotated[
+        str, StringConstraints(strip_whitespace=True, min_length=1, max_length=1000)
+    ]
+
+
+class SimuladorSaida(ModeloPainel):
+    conversa_id: str
+    status: Status
+    resposta: str | None
+    intencao: Literal[tuple(RESPOSTAS)] | None
+    transbordo: bool
+
+
+def simular_mensagem(dados: SimuladorEntrada):
+    return conversas.receber_mensagem_lead(dados.telefone, dados.nome or None, dados.mensagem)
+
+
+if os.getenv("SIMULADOR_ATIVO", "1") != "0":
+    app.post(
+        "/simulador/mensagem",
+        response_model=SimuladorSaida,
+        summary="Simula uma mensagem do lead chegando pelo WhatsApp",
+    )(simular_mensagem)

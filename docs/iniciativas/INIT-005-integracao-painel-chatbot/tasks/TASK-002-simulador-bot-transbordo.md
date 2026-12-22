@@ -5,7 +5,7 @@
 | **Iniciativa Relacionada** | [INIT-005 - Integração do Painel com o Backend](../spec.md) |
 | **Branch da Iniciativa** | `feature/INIT-005-integracao-painel-chatbot` |
 | **Padrão de Commit** | `feat(INIT-005): TASK-002 - descrição` |
-| **Status** | 🚀 Pronta |
+| **Status** | ✅ Concluída |
 | **Prioridade** | Alta |
 | **Responsável** | Dev / AI |
 | **Data de Criação** | 2026-12-22 |
@@ -63,28 +63,28 @@ interface SimuladorSaida {
 5. `SIMULADOR_ATIVO=0` remove a rota (para produção).
 
 ### Casos de Borda
-- [ ] Mensagem vazia → `422`.
-- [ ] Lead pede humano de novo já estando em `WAITING_HUMAN` → bot continua em silêncio.
+- [x] Mensagem vazia → `422`.
+- [x] Lead pede humano de novo já estando em `WAITING_HUMAN` → bot continua em silêncio.
 
 ---
 
 ## 5. ✅ Critérios de Aceite
 
-- [ ] **Critério 1:** Dado um telefone novo, Quando chega "Oi, qual o preço?", Então nasce uma conversa em `BOT` com a mensagem do lead e a resposta do bot.
-- [ ] **Critério 2:** Dado uma conversa em `BOT`, Quando chega "Quero falar com uma pessoa", Então ela vai para `WAITING_HUMAN` com `unreadCount = 1`.
-- [ ] **Critério 3:** Dado uma conversa em `IN_ATTENDANCE`, Quando o lead escreve, Então não há resposta do bot e `unreadCount` aumenta.
-- [ ] **Critério 4:** Dado que o atendente devolveu ao bot, Quando o lead escreve de novo, Então o bot volta a responder.
-- [ ] **Critério 5:** `python seed.py` deixa 5 conversas de exemplo, nas 3 filas.
+- [x] **Critério 1:** Dado um telefone novo, Quando chega "Oi, qual o preço?", Então nasce uma conversa em `BOT` com a mensagem do lead e a resposta do bot.
+- [x] **Critério 2:** Dado uma conversa em `BOT`, Quando chega "Quero falar com uma pessoa", Então ela vai para `WAITING_HUMAN` com `unreadCount = 1`.
+- [x] **Critério 3:** Dado uma conversa em `IN_ATTENDANCE`, Quando o lead escreve, Então não há resposta do bot e `unreadCount` aumenta.
+- [x] **Critério 4:** Dado que o atendente devolveu ao bot, Quando o lead escreve de novo, Então o bot volta a responder.
+- [x] **Critério 5:** `python seed.py` deixa 5 conversas de exemplo, nas 3 filas.
 
 ---
 
 ## 6. 🛠️ Checklist de Implementação Passo a Passo
 
-- [ ] **Passo 1:** Implementar `receber_mensagem_lead` com as regras acima.
-- [ ] **Passo 2:** Criar a rota do simulador e a chave `SIMULADOR_ATIVO`.
-- [ ] **Passo 3:** Criar `seed.py` com as conversas de exemplo.
-- [ ] **Passo 4:** Testes do fluxo completo.
-- [ ] **Passo 5 (Commit Atômico):** `git commit -m "feat(INIT-005): TASK-002 - receber mensagens do lead pelo simulador com bot e transbordo"`
+- [x] **Passo 1:** Implementar `receber_mensagem_lead` com as regras acima.
+- [x] **Passo 2:** Criar a rota do simulador e a chave `SIMULADOR_ATIVO`.
+- [x] **Passo 3:** Criar `seed.py` com as conversas de exemplo.
+- [x] **Passo 4:** Testes do fluxo completo.
+- [x] **Passo 5 (Commit Atômico):** `git commit -m "feat(INIT-005): TASK-002 - receber mensagens do lead pelo simulador com bot e transbordo"`
 
 ---
 

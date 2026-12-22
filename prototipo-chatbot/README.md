@@ -76,6 +76,29 @@ Trocas de estado permitidas: `BOT → IN_ATTENDANCE`, `WAITING_HUMAN → IN_ATTE
 e `IN_ATTENDANCE → BOT`. Qualquer outra, ou dois atendentes assumindo a mesma
 conversa, recebe `409` com o motivo em `detail`.
 
+### Simular uma conversa (sem WhatsApp)
+
+Enquanto o WhatsApp não está ligado, `POST /simulador/mensagem` faz o papel
+do lead escrevendo:
+
+```json
+{ "telefone": "+5551999990000", "nome": "Ana", "mensagem": "quero falar com uma pessoa" }
+```
+
+- Telefone novo cria a conversa (com o bot).
+- Com o bot: ele responde; se pedir transbordo, a conversa vai para
+  `WAITING_HUMAN` e aparece em **Aguardando** no painel.
+- Aguardando ou em atendimento: o bot fica em silêncio e a mensagem conta
+  como não lida.
+
+Para ter conversas de exemplo nas 3 filas (apaga as que existirem):
+
+```powershell
+python seed.py
+```
+
+Em produção, desligue o simulador com `SIMULADOR_ATIVO=0`.
+
 ### Front end em outro endereço (CORS)
 
 Por padrão a API aceita chamadas do painel em `http://localhost:5173` (Vite).

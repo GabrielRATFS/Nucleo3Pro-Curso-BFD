@@ -10,6 +10,8 @@ from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 
+from chatbot import analisar_mensagem
+
 BOT = "BOT"
 WAITING_HUMAN = "WAITING_HUMAN"
 IN_ATTENDANCE = "IN_ATTENDANCE"
@@ -215,3 +217,55 @@ def enviar_mensagem_atendente(conversa_id, texto: str) -> dict:
         # "sent": o envio real pelo WhatsApp é a próxima etapa (fora da INIT-005).
         return _gravar_mensagem(conexao, conversa["id"], "human_agent", texto,
                                 sender_name=NOME_ATENDENTE, status="sent")
+
+
+NOME_BOT = "Bot IA"
+
+
+def receber_mensagem_lead(telefone: str, nome: str | None, texto: str) -> dict:
+    """Porta de entrada das mensagens do lead.
+
+    Hoje é chamada pelo simulador; o webhook do WhatsApp vai chamar esta
+    mesma função, sem mudar a regra:
+    - conversa com o bot: o bot responde e, se pedir transbordo, a conversa
+      vai para a fila de espera humana;
+    - conversa aguardando ou em atendimento: o bot fica em silêncio e a
+      mensagem conta como não lida.
+    """
+    with transacao() as conexao:
+        conversa = conexao.execute(
+            "SELECT * FROM conversas WHERE phone_number = ?", (telefone,)
+        ).fetchone()
+        if conversa is None:
+            cursor = conexao.execute(
+                "INSERT INTO conversas (contact_name, phone_number, status, created_at)"
+                " VALUES (?, ?, 'BOT', ?)",
+                (nome or telefone, telefone, agora()),
+            )
+            conversa = conexao.execute(
+                "SELECT * FROM conversas WHERE id = ?", (cursor.lastrowid,)
+            ).fetchone()
+
+        conversa_id = conversa["id"]
+        _gravar_mensagem(conexao, conversa_id, "lead", texto)
+
+        if conversa["status"] != BOT:
+            conexao.execute(
+                "UPDATE conversas SET unread_count = unread_count + 1 WHERE id = ?", (conversa_id,)
+            )
+            return {"conversa_id": str(conversa_id), "status": conversa["status"],
+                    "resposta": None, "intencao": None, "transbordo": False}
+
+        analise = analisar_mensagem(texto)
+        _gravar_mensagem(conexao, conversa_id, "bot", analise["resposta"],
+                         sender_name=NOME_BOT, status="delivered")
+        novo_status = BOT
+        if analise["transbordo"]:
+            novo_status = WAITING_HUMAN
+            conexao.execute(
+                "UPDATE conversas SET status = ?, unread_count = unread_count + 1 WHERE id = ?",
+                (WAITING_HUMAN, conversa_id),
+            )
+        return {"conversa_id": str(conversa_id), "status": novo_status,
+                "resposta": analise["resposta"], "intencao": analise["intencao"],
+                "transbordo": analise["transbordo"]}

@@ -97,7 +97,7 @@ Qualquer outra troca devolve `409 Conflict` com a mensagem do motivo.
 | Task ID | Título da Task | Responsável | Status | Link da Spec |
 | :--- | :--- | :--- | :--- | :--- |
 | `TASK-001` | Persistência das conversas e rotas da Caixa de Entrada | Dev / AI | ✅ Concluída | [TASK-001.md](./tasks/TASK-001-persistencia-e-rotas-conversas.md) |
-| `TASK-002` | Entrada de mensagens do lead (simulador), bot e transbordo | Dev / AI | 🚀 Pronta | [TASK-002.md](./tasks/TASK-002-simulador-bot-transbordo.md) |
+| `TASK-002` | Entrada de mensagens do lead (simulador), bot e transbordo | Dev / AI | ✅ Concluída | [TASK-002.md](./tasks/TASK-002-simulador-bot-transbordo.md) |
 | `TASK-003` | Painel consumindo a API em vez dos dados de exemplo | Dev / AI | 🚀 Pronta | [TASK-003.md](./tasks/TASK-003-painel-consumindo-api.md) |
 
 ---
