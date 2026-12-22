@@ -48,7 +48,7 @@ npm run build
 
 ### Chatbot (Python)
 
-O protótipo do chatbot fica em [`prototipo-chatbot/`](prototipo-chatbot/). Instruções completas no README dessa pasta (quando presente no ramo).
+O protótipo do chatbot fica em [`prototipo-chatbot/`](prototipo-chatbot/). Instruções completas no [README dessa pasta](prototipo-chatbot/README.md).
 
 ```bash
 cd prototipo-chatbot
@@ -63,6 +63,22 @@ uvicorn app:app --reload
 # Testes
 python -m pytest
 ```
+
+### Painel + backend juntos (Caixa de Entrada)
+
+A Caixa de Entrada lê as conversas da API do chatbot ([INIT-005](docs/iniciativas/INIT-005-integracao-painel-chatbot/spec.md)). Use dois terminais:
+
+```bash
+# Terminal 1: API em http://localhost:8000
+cd prototipo-chatbot
+python seed.py            # opcional: conversas de exemplo nas 3 filas
+uvicorn app:app --reload
+
+# Terminal 2: painel em http://localhost:5173
+npm run dev
+```
+
+Para simular um lead escrevendo (enquanto o WhatsApp não está ligado), use `POST /simulador/mensagem` em http://localhost:8000/docs. A conversa aparece no painel em até 4 segundos. Se a API estiver em outro endereço, copie `.env.example` para `.env.local` e ajuste `VITE_API_URL`.
 
 ---
 

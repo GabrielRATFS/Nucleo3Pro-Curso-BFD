@@ -19,7 +19,7 @@ Ao trabalhar em equipe e especialmente ao utilizar **Inteligência Artificial (I
 | :--- | :--- | :--- | :--- | :--- |
 | `ADR-001` | Adoção de React 19, Vite, Tailwind CSS v4 e Shadcn/UI | ✅ Aceito | 2026-11-10 | [ADR-001.md](./adrs/ADR-001-stack-frontend-tailwind-shadcn.md) |
 | `ADR-002` | Backend do Chatbot em Python com FastAPI | 📝 Proposto | 2026-12-22 | [ADR-002.md](./adrs/ADR-002-backend-chatbot-fastapi.md) |
-| `ADR-003` | *Próxima decisão técnica (ex: Banco de dados das conversas)* | 📝 Proposto | - | *(Criar a partir do template)* |
+| `ADR-003` | Banco das conversas: SQLite no MVP | 📝 Proposto | 2026-12-22 | [ADR-003.md](./adrs/ADR-003-banco-conversas-sqlite.md) |
 
 ---
 
