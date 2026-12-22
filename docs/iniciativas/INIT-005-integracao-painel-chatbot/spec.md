@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **ID da Iniciativa** | INIT-005 |
 | **Branch Git** | `feature/INIT-005-integracao-painel-chatbot` |
-| **Status** | ⚙️ Em Progresso |
+| **Status** | 🔍 Em Revisão |
 | **Responsável / Autor** | Equipe Núcleo3Pro |
 | **Data de Criação** | 2026-12-22 |
 | **Última Atualização** | 2026-12-22 |
@@ -29,10 +29,10 @@ Um backend que **guarda as conversas e o estado do disjuntor**, oferece as rotas
 
 ## 2. 📊 Objetivos & Métricas de Sucesso
 
-- [ ] **Métrica 1:** O painel não usa mais nenhum dado fixo no código; tudo vem da API.
-- [ ] **Métrica 2:** Zero respostas do bot enquanto a conversa estiver em `WAITING_HUMAN` ou `IN_ATTENDANCE`.
-- [ ] **Métrica 3:** Dois atendentes clicando em "Assumir" na mesma conversa: só um consegue (o outro recebe aviso).
-- [ ] **Métrica 4:** Uma mensagem nova do lead aparece no painel em até 5 segundos.
+- [x] **Métrica 1:** O painel não usa mais nenhum dado fixo no código; tudo vem da API.
+- [x] **Métrica 2:** Zero respostas do bot enquanto a conversa estiver em `WAITING_HUMAN` ou `IN_ATTENDANCE`.
+- [x] **Métrica 3:** Dois atendentes clicando em "Assumir" na mesma conversa: só um consegue (o outro recebe aviso).
+- [x] **Métrica 4:** Uma mensagem nova do lead aparece no painel em até 5 segundos.
 
 ---
 
@@ -49,12 +49,12 @@ Um backend que **guarda as conversas e o estado do disjuntor**, oferece as rotas
 ## 4. 🧭 Escopo
 
 ### ✅ Dentro do Escopo (In-Scope)
-- [ ] Banco SQLite com conversas, mensagens e estado do disjuntor ([ADR-003](../../arquitetura/adrs/ADR-003-banco-conversas-sqlite.md)).
-- [ ] Rotas da Caixa de Entrada: listar, abrir, marcar como lida, trocar estado, enviar mensagem do atendente.
-- [ ] Troca de estado atômica (só transições válidas; conflito devolve `409`).
-- [ ] Entrada de mensagens do lead pelo simulador, passando pelo bot e aplicando o transbordo.
-- [ ] Dados de exemplo opcionais (`python seed.py`).
-- [ ] Painel consumindo a API, com atualização automática (polling), estados de carregamento e erro.
+- [x] Banco SQLite com conversas, mensagens e estado do disjuntor ([ADR-003](../../arquitetura/adrs/ADR-003-banco-conversas-sqlite.md)).
+- [x] Rotas da Caixa de Entrada: listar, abrir, marcar como lida, trocar estado, enviar mensagem do atendente.
+- [x] Troca de estado atômica (só transições válidas; conflito devolve `409`).
+- [x] Entrada de mensagens do lead pelo simulador, passando pelo bot e aplicando o transbordo.
+- [x] Dados de exemplo opcionais (`python seed.py`).
+- [x] Painel consumindo a API, com atualização automática (polling), estados de carregamento e erro.
 
 ### ❌ Fora do Escopo (Out-of-Scope)
 - **Webhook e envio real pelo WhatsApp Cloud API** (próxima etapa, ligada à INIT-001). As mensagens do atendente ficam com status `sent`.
@@ -98,16 +98,16 @@ Qualquer outra troca devolve `409 Conflict` com a mensagem do motivo.
 | :--- | :--- | :--- | :--- | :--- |
 | `TASK-001` | Persistência das conversas e rotas da Caixa de Entrada | Dev / AI | ✅ Concluída | [TASK-001.md](./tasks/TASK-001-persistencia-e-rotas-conversas.md) |
 | `TASK-002` | Entrada de mensagens do lead (simulador), bot e transbordo | Dev / AI | ✅ Concluída | [TASK-002.md](./tasks/TASK-002-simulador-bot-transbordo.md) |
-| `TASK-003` | Painel consumindo a API em vez dos dados de exemplo | Dev / AI | 🚀 Pronta | [TASK-003.md](./tasks/TASK-003-painel-consumindo-api.md) |
+| `TASK-003` | Painel consumindo a API em vez dos dados de exemplo | Dev / AI | ✅ Concluída | [TASK-003.md](./tasks/TASK-003-painel-consumindo-api.md) |
 
 ---
 
 ## 7. 🔒 Segurança, Privacidade & LGPD
 
-- [ ] **Dados Sensíveis:** telefone e texto das mensagens ficam no arquivo SQLite. O arquivo `*.db` está no `.gitignore` e nunca vai para o repositório.
-- [ ] **Políticas de Acesso:** ainda sem login (fora do escopo). Em produção, a API não deve ficar exposta sem autenticação.
-- [ ] **Simulador:** pode ser desligado com `SIMULADOR_ATIVO=0`; deve ficar desligado em produção.
-- [ ] **CORS:** apenas os endereços do painel em `CORS_ORIGINS`.
+- [x] **Dados Sensíveis:** telefone e texto das mensagens ficam no arquivo SQLite. O arquivo `*.db` está no `.gitignore` e nunca vai para o repositório.
+- [x] **Políticas de Acesso:** ainda sem login (fora do escopo). Em produção, a API não deve ficar exposta sem autenticação.
+- [x] **Simulador:** pode ser desligado com `SIMULADOR_ATIVO=0`; deve ficar desligado em produção.
+- [x] **CORS:** apenas os endereços do painel em `CORS_ORIGINS`.
 
 ---
 

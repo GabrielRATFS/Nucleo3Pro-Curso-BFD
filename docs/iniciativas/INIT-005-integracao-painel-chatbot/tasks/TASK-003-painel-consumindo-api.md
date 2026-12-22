@@ -5,7 +5,7 @@
 | **Iniciativa Relacionada** | [INIT-005 - Integração do Painel com o Backend](../spec.md) |
 | **Branch da Iniciativa** | `feature/INIT-005-integracao-painel-chatbot` |
 | **Padrão de Commit** | `feat(INIT-005): TASK-003 - descrição` |
-| **Status** | 🚀 Pronta |
+| **Status** | ✅ Concluída |
 | **Prioridade** | Crítica |
 | **Responsável** | Dev / AI |
 | **Data de Criação** | 2026-12-22 |
@@ -58,31 +58,31 @@ enviarMensagem(id: string, texto: string): Promise<Message>
 5. Respostas que chegam atrasadas de outra conversa (o atendente já trocou) são descartadas.
 
 ### Casos de Borda & Estados de UI
-- [ ] **Carregando:** "Carregando conversas…" no primeiro acesso.
-- [ ] **Sem servidor:** faixa "Sem conexão com o servidor" e nova tentativa automática, sem quebrar a tela.
-- [ ] **Banco vazio:** estado vazio das abas (já existente).
-- [ ] **Responsividade:** comportamento do celular da INIT-002 mantido.
+- [x] **Carregando:** "Carregando conversas…" no primeiro acesso.
+- [x] **Sem servidor:** faixa "Sem conexão com o servidor" e nova tentativa automática, sem quebrar a tela.
+- [x] **Banco vazio:** estado vazio das abas (já existente).
+- [x] **Responsividade:** comportamento do celular da INIT-002 mantido.
 
 ---
 
 ## 5. ✅ Critérios de Aceite
 
-- [ ] **Critério 1:** Com a API ligada e `seed.py` rodado, as 3 abas mostram as conversas do banco.
-- [ ] **Critério 2:** Uma mensagem enviada pelo simulador aparece no painel em até 5 segundos.
-- [ ] **Critério 3:** Assumir, responder e devolver ao bot ficam gravados (recarregar a página mantém o estado).
-- [ ] **Critério 4:** Com a API desligada, aparece o aviso de conexão e o painel volta sozinho quando ela liga.
-- [ ] **Critério 5:** `npm run lint` sem avisos novos e `npm run build` passando; console sem erros.
+- [x] **Critério 1:** Com a API ligada e `seed.py` rodado, as 3 abas mostram as conversas do banco.
+- [x] **Critério 2:** Uma mensagem enviada pelo simulador aparece no painel em até 5 segundos.
+- [x] **Critério 3:** Assumir, responder e devolver ao bot ficam gravados (recarregar a página mantém o estado).
+- [x] **Critério 4:** Com a API desligada, aparece o aviso de conexão e o painel volta sozinho quando ela liga.
+- [x] **Critério 5:** `npm run lint` sem avisos novos e `npm run build` passando; console sem erros.
 
 ---
 
 ## 6. 🛠️ Checklist de Implementação Passo a Passo
 
-- [ ] **Passo 1:** Criar `src/lib/api.js` e `.env.example`.
-- [ ] **Passo 2:** Trocar o estado local da `InboxPage` por dados da API com polling.
-- [ ] **Passo 3:** Ligar disjuntor e envio às rotas, com tratamento de `409` e de falha de rede.
-- [ ] **Passo 4:** Remover `mockConversations.js`.
-- [ ] **Passo 5:** Testar no navegador com o simulador.
-- [ ] **Passo 6 (Commit Atômico):** `git commit -m "feat(INIT-005): TASK-003 - ligar caixa de entrada a API do backend"`
+- [x] **Passo 1:** Criar `src/lib/api.js` e `.env.example`.
+- [x] **Passo 2:** Trocar o estado local da `InboxPage` por dados da API com polling.
+- [x] **Passo 3:** Ligar disjuntor e envio às rotas, com tratamento de `409` e de falha de rede.
+- [x] **Passo 4:** Remover `mockConversations.js`.
+- [x] **Passo 5:** Testar no navegador com o simulador.
+- [x] **Passo 6 (Commit Atômico):** `git commit -m "feat(INIT-005): TASK-003 - ligar caixa de entrada a API do backend"`
 
 ---
 
