@@ -54,8 +54,9 @@ export function MessageBubble({ message }) {
               <img
                 src={message.mediaUrl}
                 alt={message.mediaFileName || "Imagem enviada"}
-                className="max-h-56 w-full object-cover"
-                loading="lazy"
+                // Tamanho reservado: evita que a imagem "empurre" o chat ao carregar
+                // e quebre a rolagem automática para a última mensagem.
+                className="aspect-[3/2] w-64 max-w-full bg-black/5 object-cover"
               />
             </button>
             <Dialog open={imagemAberta} onOpenChange={setImagemAberta}>

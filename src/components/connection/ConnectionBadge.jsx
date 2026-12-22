@@ -86,7 +86,7 @@ export function ConnectionBadge({
         <span className={cn("size-2 rounded-full transition-colors", config.dotClass)} />
       </span>
 
-      <span className="font-semibold tracking-tight truncate max-w-[200px] sm:max-w-none">
+      <span className="font-semibold tracking-tight truncate max-w-[130px] sm:max-w-none">
         {config.text}
       </span>
 

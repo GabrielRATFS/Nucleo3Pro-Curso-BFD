@@ -82,7 +82,7 @@ export default function App() {
             <div className="size-9 rounded-xl bg-primary text-primary-foreground flex items-center justify-center font-bold text-lg shadow-sm">
               N3
             </div>
-            <div>
+            <div className="hidden sm:block">
               <span className="font-bold text-base tracking-tight text-foreground">Núcleo3Pro</span>
               <span className="hidden sm:inline-block ml-2 text-xs px-2 py-0.5 rounded-full bg-primary/10 text-primary font-medium">
                 Curso BFD

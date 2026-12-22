@@ -26,6 +26,7 @@ export function ChatWindow({
   inputPlaceholder,
   onBack,
   headerActions,
+  controlBar,
 }) {
   const fimRef = useRef(null)
   const primeiraRenderizacao = useRef(true)
@@ -57,6 +58,8 @@ export function ChatWindow({
         </div>
         {headerActions}
       </header>
+
+      {controlBar}
 
       <div className="min-h-0 flex-1 space-y-2 overflow-y-auto bg-slate-50/60 p-3 sm:p-4 dark:bg-slate-900/30">
         {messages.length === 0 ? (

@@ -16,7 +16,9 @@ export function ChatInput({ onSend, disabled = false, placeholder = "Digite uma 
     setTexto("") // limpa na hora, antes da resposta do servidor
     setEnviando(true)
     try {
-      await onSend(mensagem)
+      // onSend pode devolver false (ex.: o atendente cancelou): o texto volta ao campo.
+      const enviado = await onSend(mensagem)
+      if (enviado === false) setTexto(mensagem)
     } catch {
       setTexto(mensagem) // devolve o texto se o envio falhar
     } finally {
