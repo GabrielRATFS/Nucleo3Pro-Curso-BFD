@@ -25,6 +25,8 @@ Este repositório adota um fluxo de **Desenvolvimento Orientado a Especificaçõ
 - **Frontend:** React 19, Vite 8, Tailwind CSS v4
 - **UI & Componentes:** Shadcn/UI, Lucide React, Phosphor Icons
 - **Qualidade de Código:** Oxlint
+- **Chatbot / API:** Python 3.12, FastAPI, Pytest ([ADR-002](docs/arquitetura/adrs/ADR-002-backend-chatbot-fastapi.md))
+- **Verificação automática:** GitHub Actions (lint, build e testes em todo Pull Request)
 
 ---
 
@@ -43,3 +45,34 @@ npm run lint
 # Gerar build de produção
 npm run build
 ```
+
+### Chatbot (Python)
+
+O protótipo do chatbot fica em [`prototipo-chatbot/`](prototipo-chatbot/). Instruções completas no README dessa pasta (quando presente no ramo).
+
+```bash
+cd prototipo-chatbot
+pip install -r requirements-dev.txt
+
+# Conversa no terminal
+python chatbot.py
+
+# API em http://localhost:8000/docs
+uvicorn app:app --reload
+
+# Testes
+python -m pytest
+```
+
+---
+
+## ✅ Verificação Automática (CI)
+
+Todo Pull Request roda o workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml):
+
+| Job | O que verifica |
+| :--- | :--- |
+| **Painel** | `npm ci`, `npm run lint` e `npm run build` |
+| **Chatbot** | `pytest` em `prototipo-chatbot/` (quando o ramo tiver `requirements-dev.txt`) |
+
+Se algum passo falhar, o PR mostra um ❌ e o problema deve ser corrigido antes do merge.
