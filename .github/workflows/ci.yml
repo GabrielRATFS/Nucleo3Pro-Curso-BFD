@@ -1,0 +1,48 @@
+# Verificação automática: roda em todo Pull Request e em todo envio para a main.
+# Se algum passo falhar, o PR mostra um X vermelho antes de alguém aprovar.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  painel:
+    name: Painel (lint e build)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+
+  chatbot:
+    name: Chatbot (testes)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: prototipo-chatbot
+    steps:
+      - uses: actions/checkout@v4
+      # Os testes só existem nos ramos que já têm requirements-dev.txt;
+      # nos outros este job termina sem fazer nada.
+      - name: Verificar se há testes
+        id: tem_testes
+        run: |
+          if [ -f requirements-dev.txt ]; then echo "sim=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-python@v5
+        if: steps.tem_testes.outputs.sim == 'true'
+        with:
+          python-version: "3.12"
+      - if: steps.tem_testes.outputs.sim == 'true'
+        run: pip install -r requirements-dev.txt
+      - if: steps.tem_testes.outputs.sim == 'true'
+        run: python -m pytest
