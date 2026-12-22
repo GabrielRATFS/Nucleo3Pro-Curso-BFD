@@ -3,3 +3,7 @@ __pycache__/
 *.pyc
 
 .pytest_cache/
+
+# Banco local das conversas (INIT-005): nunca versionar
+*.db
+*.db-journal

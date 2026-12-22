@@ -58,6 +58,24 @@ Exemplo de `POST /mensagem`:
 A mensagem não pode ser vazia e tem no máximo 1000 caracteres (senão a API
 responde `422`).
 
+### Rotas da Caixa de Entrada (INIT-005)
+
+O painel usa estas rotas para mostrar e operar as conversas. Elas ficam
+guardadas num banco SQLite (`conversas.db` nesta pasta, ou o arquivo em
+`DB_PATH`). O arquivo é criado sozinho e nunca vai para o Git.
+
+| Método | Rota | O que faz |
+| :--- | :--- | :--- |
+| `GET` | `/conversas` | Lista as conversas, mais recente primeiro |
+| `GET` | `/conversas/{id}` | Abre uma conversa com todas as mensagens |
+| `POST` | `/conversas/{id}/lida` | Zera as não lidas |
+| `PATCH` | `/conversas/{id}/estado` | Disjuntor: `{"status": "IN_ATTENDANCE"}` assume, `{"status": "BOT"}` devolve ao bot |
+| `POST` | `/conversas/{id}/mensagens` | Atendente envia `{"texto": "..."}` (só com a conversa em atendimento) |
+
+Trocas de estado permitidas: `BOT → IN_ATTENDANCE`, `WAITING_HUMAN → IN_ATTENDANCE`
+e `IN_ATTENDANCE → BOT`. Qualquer outra, ou dois atendentes assumindo a mesma
+conversa, recebe `409` com o motivo em `detail`.
+
 ### Front end em outro endereço (CORS)
 
 Por padrão a API aceita chamadas do painel em `http://localhost:5173` (Vite).
@@ -76,6 +94,9 @@ python -m pytest
 
 - `test_chatbot.py`: frases reais e o assunto/transbordo esperado de cada uma.
 - `test_app.py`: rotas da API, validação e CORS.
+- `test_conversas.py`: rotas da Caixa de Entrada, disjuntor e corrida entre atendentes.
+
+Os testes usam um banco temporário (`conftest.py`); o `conversas.db` real não é tocado.
 
 ## Como adicionar um assunto novo
 

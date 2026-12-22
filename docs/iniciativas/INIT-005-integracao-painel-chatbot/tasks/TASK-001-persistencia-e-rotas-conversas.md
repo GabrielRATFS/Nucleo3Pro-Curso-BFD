@@ -5,7 +5,7 @@
 | **Iniciativa Relacionada** | [INIT-005 - Integração do Painel com o Backend](../spec.md) |
 | **Branch da Iniciativa** | `feature/INIT-005-integracao-painel-chatbot` |
 | **Padrão de Commit** | `feat(INIT-005): TASK-001 - descrição` |
-| **Status** | 🚀 Pronta |
+| **Status** | ✅ Concluída |
 | **Prioridade** | Crítica |
 | **Responsável** | Dev / AI |
 | **Data de Criação** | 2026-12-22 |
@@ -88,28 +88,28 @@ interface ConversationDetail extends ConversationSummary {  // GET /conversas/{i
 5. O caminho do banco vem de `DB_PATH` (padrão `conversas.db` na pasta do chatbot). As tabelas são criadas sozinhas.
 
 ### Casos de Borda
-- [ ] Conversa inexistente → `404 "Conversa não encontrada."`.
-- [ ] Texto vazio ou só espaços → `422`.
-- [ ] Banco novo e vazio → `GET /conversas` devolve `[]`.
+- [x] Conversa inexistente → `404 "Conversa não encontrada."`.
+- [x] Texto vazio ou só espaços → `422`.
+- [x] Banco novo e vazio → `GET /conversas` devolve `[]`.
 
 ---
 
 ## 5. ✅ Critérios de Aceite
 
-- [ ] **Critério 1:** Dado um banco com conversas, Quando o painel chama `GET /conversas`, Então recebe os resumos ordenados pela última mensagem.
-- [ ] **Critério 2:** Dado uma conversa em `WAITING_HUMAN`, Quando chega `PATCH estado IN_ATTENDANCE` duas vezes, Então a primeira devolve `200` e a segunda `409`.
-- [ ] **Critério 3:** Dado uma conversa em `BOT`, Quando o atendente tenta enviar mensagem, Então recebe `409` e nada é gravado.
-- [ ] **Critério 4:** Os testes antigos (`/` e `/mensagem`) continuam passando; `python -m pytest` sem falhas.
+- [x] **Critério 1:** Dado um banco com conversas, Quando o painel chama `GET /conversas`, Então recebe os resumos ordenados pela última mensagem.
+- [x] **Critério 2:** Dado uma conversa em `WAITING_HUMAN`, Quando chega `PATCH estado IN_ATTENDANCE` duas vezes, Então a primeira devolve `200` e a segunda `409`.
+- [x] **Critério 3:** Dado uma conversa em `BOT`, Quando o atendente tenta enviar mensagem, Então recebe `409` e nada é gravado.
+- [x] **Critério 4:** Os testes antigos (`/` e `/mensagem`) continuam passando; `python -m pytest` sem falhas.
 
 ---
 
 ## 6. 🛠️ Checklist de Implementação Passo a Passo
 
-- [ ] **Passo 1:** Criar `conversas.py` com as tabelas `conversas` e `mensagens` e a conexão por `DB_PATH`.
-- [ ] **Passo 2:** Implementar listar, obter, marcar como lida, mudar estado (atômico) e enviar mensagem.
-- [ ] **Passo 3:** Expor as rotas em `app.py` com modelos Pydantic em camelCase.
-- [ ] **Passo 4:** Escrever `test_conversas.py` usando um banco temporário por teste.
-- [ ] **Passo 5 (Commit Atômico):** `git commit -m "feat(INIT-005): TASK-001 - persistir conversas e expor rotas da caixa de entrada"`
+- [x] **Passo 1:** Criar `conversas.py` com as tabelas `conversas` e `mensagens` e a conexão por `DB_PATH`.
+- [x] **Passo 2:** Implementar listar, obter, marcar como lida, mudar estado (atômico) e enviar mensagem.
+- [x] **Passo 3:** Expor as rotas em `app.py` com modelos Pydantic em camelCase.
+- [x] **Passo 4:** Escrever `test_conversas.py` usando um banco temporário por teste.
+- [x] **Passo 5 (Commit Atômico):** `git commit -m "feat(INIT-005): TASK-001 - persistir conversas e expor rotas da caixa de entrada"`
 
 ---
 

@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **ID da Iniciativa** | INIT-005 |
 | **Branch Git** | `feature/INIT-005-integracao-painel-chatbot` |
-| **Status** | 📝 Rascunho |
+| **Status** | ⚙️ Em Progresso |
 | **Responsável / Autor** | Equipe Núcleo3Pro |
 | **Data de Criação** | 2026-12-22 |
 | **Última Atualização** | 2026-12-22 |
@@ -96,7 +96,7 @@ Qualquer outra troca devolve `409 Conflict` com a mensagem do motivo.
 
 | Task ID | Título da Task | Responsável | Status | Link da Spec |
 | :--- | :--- | :--- | :--- | :--- |
-| `TASK-001` | Persistência das conversas e rotas da Caixa de Entrada | Dev / AI | 🚀 Pronta | [TASK-001.md](./tasks/TASK-001-persistencia-e-rotas-conversas.md) |
+| `TASK-001` | Persistência das conversas e rotas da Caixa de Entrada | Dev / AI | ✅ Concluída | [TASK-001.md](./tasks/TASK-001-persistencia-e-rotas-conversas.md) |
 | `TASK-002` | Entrada de mensagens do lead (simulador), bot e transbordo | Dev / AI | 🚀 Pronta | [TASK-002.md](./tasks/TASK-002-simulador-bot-transbordo.md) |
 | `TASK-003` | Painel consumindo a API em vez dos dados de exemplo | Dev / AI | 🚀 Pronta | [TASK-003.md](./tasks/TASK-003-painel-consumindo-api.md) |
 
